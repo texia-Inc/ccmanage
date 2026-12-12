@@ -1,0 +1,138 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  background: #16171f;
+  color: #d5d8e6;
+  font: 13px/1.5 "Yu Gothic UI", "Meiryo UI", "Segoe UI", sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+  color: #d5d8e6;
+  background: #2a2c3a;
+  border: 1px solid #3a3d50;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover { background: #353849; }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: #c96442; border-color: #c96442; color: #fff; }
+button.primary:hover { background: #d97550; }
+button.danger:hover { background: #7a2e36; border-color: #a03c46; }
+button.big { padding: 9px 18px; font-size: 14px; }
+
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row.center { justify-content: center; }
+.row.end { justify-content: flex-end; margin-top: 16px; }
+
+/* ---- サイドバー ---- */
+#sidebar {
+  width: 260px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: #1c1d28;
+  border-right: 1px solid #2c2e3d;
+}
+#sidebar header { padding: 14px 12px 10px; }
+#sidebar h1 { margin: 0 0 10px; font-size: 15px; letter-spacing: .04em; }
+#list { list-style: none; margin: 0; padding: 4px 6px; flex: 1; overflow-y: auto; }
+#list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#list li:hover { background: #262836; }
+#list li.active { background: #31344a; }
+#list .dot { width: 9px; height: 9px; border-radius: 50%; background: #4a4d60; flex: none; }
+#list li.running .dot { background: #4cc38a; }
+#list li.attention .dot { background: #f2b84b; box-shadow: 0 0 6px #f2b84b; }
+#list li.missing .p-name { color: #d77; }
+#list .txt { min-width: 0; }
+#list .p-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#list .p-path { font-size: 11px; color: #8083a0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
+#sidebar footer { padding: 10px 12px; border-top: 1px solid #2c2e3d; font-size: 12px; }
+#sidebar footer label { display: flex; align-items: center; gap: 6px; margin: 3px 0; cursor: pointer; }
+.hint { margin-top: 8px; color: #6f7290; font-size: 11px; }
+
+/* ---- メイン ---- */
+main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #2c2e3d;
+  min-height: 50px;
+}
+#tb-info { flex: 1; min-width: 0; }
+#tb-name { font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tb-path { font-size: 11px; color: #8083a0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tb-actions { display: flex; gap: 6px; flex: none; }
+
+#stage { position: relative; flex: 1; min-height: 0; }
+#terms { position: absolute; inset: 0; }
+.term { position: absolute; inset: 6px 4px 4px 10px; visibility: hidden; }
+.term.active { visibility: visible; }
+#placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #16171f;
+  text-align: center;
+}
+#placeholder[hidden] { display: none; }
+.ph-box { max-width: 560px; padding: 20px; }
+.ph-box h2 { margin: 0 0 6px; font-size: 20px; }
+.ph-box p { color: #8f93b0; margin: 0 0 20px; word-break: break-all; }
+[hidden] { display: none !important; }
+
+/* ---- ダイアログ ---- */
+dialog {
+  background: #1f2130;
+  color: inherit;
+  border: 1px solid #3a3d50;
+  border-radius: 10px;
+  padding: 20px;
+  width: 520px;
+  max-width: 90vw;
+}
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+dialog h3 { margin: 0 0 14px; }
+dialog label { display: block; margin-bottom: 10px; color: #a3a6c0; font-size: 12px; }
+dialog input[type=text] {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 8px;
+  font: inherit;
+  color: #e6e8f2;
+  background: #14151d;
+  border: 1px solid #3a3d50;
+  border-radius: 6px;
+}
+#scan-list { max-height: 50vh; overflow-y: auto; }
+#scan-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  margin: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  color: inherit;
+  font-size: 13px;
+}
+#scan-list label:hover { background: #2a2c3a; }
+#scan-list .s-path { font-size: 11px; color: #8083a0; word-break: break-all; }
+#scan-list .s-date { margin-left: auto; font-size: 11px; color: #8083a0; flex: none; }

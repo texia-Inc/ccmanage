@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>CC Projects</title>
+<link rel="stylesheet" href="../node_modules/@xterm/xterm/css/xterm.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="sidebar">
+  <header>
+    <h1>CC Projects</h1>
+    <div class="row">
+      <button id="btn-add" class="primary" title="フォルダを選んで追加">＋ 追加</button>
+      <button id="btn-scan" title="過去に Claude Code を使ったフォルダから選ぶ">履歴から検出</button>
+    </div>
+  </header>
+  <ul id="list"></ul>
+  <footer>
+    <label><input type="checkbox" id="opt-restore"> 起動時に前回のセッションを再開</label>
+    <label><input type="checkbox" id="opt-login"> Windows 起動時に自動で開く</label>
+    <div class="hint">Ctrl+Tab: プロジェクト切替 ／ Shift+Enter: 改行</div>
+  </footer>
+</aside>
+
+<main>
+  <div id="toolbar">
+    <div id="tb-info">
+      <div id="tb-name"></div>
+      <div id="tb-path"></div>
+    </div>
+    <div id="tb-actions">
+      <button id="btn-restart">再起動</button>
+      <button id="btn-stop">停止</button>
+      <button id="btn-folder">フォルダ</button>
+      <button id="btn-up" title="上へ">↑</button>
+      <button id="btn-down" title="下へ">↓</button>
+      <button id="btn-edit">編集</button>
+      <button id="btn-remove" class="danger">削除</button>
+    </div>
+  </div>
+  <div id="stage">
+    <div id="terms"></div>
+    <div id="placeholder">
+      <div class="ph-box">
+        <h2 id="ph-title"></h2>
+        <p id="ph-msg"></p>
+        <div class="row center" id="ph-buttons">
+          <button id="ph-continue" class="primary big">▶ 続きから再開</button>
+          <button id="ph-new" class="big">新規セッション</button>
+          <button id="ph-resume" class="big">過去の会話から選ぶ</button>
+        </div>
+        <div class="row center" id="ph-empty">
+          <button id="ph-add" class="primary big">＋ フォルダを追加</button>
+          <button id="ph-scan" class="big">履歴から検出</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<dialog id="dlg-edit">
+  <form method="dialog">
+    <h3>プロジェクトの編集</h3>
+    <label>表示名<input id="ed-name" type="text" required></label>
+    <label>フォルダ<input id="ed-path" type="text" required></label>
+    <label>claude への追加オプション（任意）<input id="ed-args" type="text" placeholder="例: --model opus"></label>
+    <div class="row end">
+      <button value="cancel" formnovalidate>キャンセル</button>
+      <button value="ok" class="primary">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-scan">
+  <form method="dialog">
+    <h3>過去に Claude Code を使ったフォルダ</h3>
+    <div id="scan-list"></div>
+    <div class="row end">
+      <button value="cancel">キャンセル</button>
+      <button value="ok" class="primary">選択したものを追加</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="../node_modules/@xterm/xterm/lib/xterm.js"></script>
+<script src="../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
