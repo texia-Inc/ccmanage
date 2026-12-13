@@ -92,8 +92,16 @@ function scanClaudeProjects() {
 }
 
 // ---------- Windows 起動時の自動起動 ----------
-const loginOpts = () => (app.isPackaged ? {} : { path: process.execPath, args: [`"${app.getAppPath()}"`] });
-const getLaunchAtLogin = () => app.getLoginItemSettings(loginOpts()).openAtLogin;
+// args は Electron 側が引用符を付けるので、ここでは付けない（二重になると起動に失敗する）
+const loginOpts = () => ({
+  name: 'CC Projects',
+  ...(app.isPackaged ? {} : { path: process.execPath, args: [app.getAppPath()] }),
+});
+const getLaunchAtLogin = () => {
+  const s = app.getLoginItemSettings(loginOpts());
+  // 引数付きの登録だと openAtLogin が false のままになるので、登録一覧も見る
+  return s.openAtLogin || (s.launchItems || []).some((i) => i.name === 'CC Projects' && i.enabled);
+};
 
 function publicState() {
   return {
